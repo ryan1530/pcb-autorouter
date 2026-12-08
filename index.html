@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PCB AutoRouter — 배치만 끝내세요. 배선은 자동으로.</title>
+<meta name="description" content="배치가 끝난 보드를 자동 배선하고, DRC·연결 검사까지 마친 뒤 내보내는 PCB 자동배선 프로그램. PADS · KiCad · Specctra DSN, 2~8층 지원.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="PCB AutoRouter">
+<meta property="og:description" content="배치만 끝내세요. 배선은 자동으로.">
+<meta property="og:image" content="assets/board.jpg">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="PCB AutoRouter">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="22" rx="6" stroke="#5ee7ff" stroke-opacity=".5"/>
+        <path d="M4 17h5l3-5h4l2-4h2" stroke="#5ee7ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="4" cy="17" r="1.6" fill="#5ee7ff"/><circle cx="20" cy="8" r="1.6" fill="#5ee7ff"/>
+      </svg>
+      <span data-brand>PCB AutoRouter</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#features" data-i18n="nav.features">기능</a>
+      <a href="#demo" data-i18n="nav.demo">데모</a>
+      <a href="#how" data-i18n="nav.how">사용 방법</a>
+      <a href="#download" data-i18n="nav.download">다운로드</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#download" class="btn btn-primary btn-sm" data-i18n="nav.cta">받기</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-media" data-parallax="hero">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/board.jpg">
+      <source src="assets/pulses.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="wrap">
+    <div class="pill reveal"><i></i><span><span data-brand>PCB AutoRouter</span> v<span data-version>1.19</span></span></div>
+    <h1 class="h1 reveal" style="--d:.08s" data-i18n-html="hero.title">배치만 끝내세요.<br><span class="grad">배선은 자동으로.</span></h1>
+    <p class="lead reveal" style="--d:.16s" data-i18n="hero.lead">배치가 끝난 보드를 자동으로 배선하고, DRC와 연결 검사까지 마친 뒤 내보냅니다.</p>
+    <div class="hero-cta reveal" style="--d:.24s">
+      <a href="#download" class="btn btn-primary" data-i18n="hero.cta1">다운로드</a>
+      <a href="#demo" class="btn btn-ghost" data-i18n="hero.cta2">배선 시연 보기</a>
+    </div>
+    <div class="hero-formats reveal" style="--d:.32s" aria-label="Supported formats">
+      <span class="chip">PADS ASCII .asc</span><span class="chip">KiCad 6–10 .kicad_pcb</span><span class="chip">Specctra .dsn</span><span class="chip" data-i18n="hero.layers">2–8층</span>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats" aria-label="핵심 사양">
+  <div class="wrap">
+    <div class="stat reveal"><b>2–8<small data-i18n="stat1.u">층</small></b><span data-i18n="stat1.l">다층 보드 입력과 배선</span></div>
+    <div class="stat reveal" style="--d:.07s"><b>3<small data-i18n="stat2.u">종</small></b><span data-i18n="stat2.l">입력 형식 · PADS, KiCad, Specctra</span></div>
+    <div class="stat reveal" style="--d:.14s"><b>5<small data-i18n="stat3.u">종</small></b><span data-i18n="stat3.l">내보내기 · ses, asc, kicad_pcb, json, png</span></div>
+    <div class="stat reveal" style="--d:.21s"><b>C++<small>A*</small></b><span data-i18n="stat4.l">내장 엔진 · 격자 A* + 협상 혼잡</span></div>
+  </div>
+</section>
+
+<!-- ===== STATEMENT ===== -->
+<section class="statement">
+  <div class="wrap narrow">
+    <p id="statement" data-i18n="statement">수백 개의 넷, 수많은 비아 결정. 반복되는 배선 작업은 엔진에 맡기고, 당신은 설계의 의도에 집중하세요. 연결 검사와 DRC까지, 한 번에.</p>
+  </div>
+</section>
+
+<!-- ===== INTERACTIVE DEMO ===== -->
+<section class="section demo" id="demo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal" data-i18n="demo.eyebrow">Live demo</span>
+      <h2 class="h2 reveal" style="--d:.06s" data-i18n="demo.title">선이 놓이는 순간을 직접 보세요.</h2>
+      <p class="lead reveal" style="--d:.12s" data-i18n="demo.lead">부품을 새로 배치해 보고, 자동 배선을 눌러 보세요. 위 층은 빨강, 아래 층은 파랑 — 층이 바뀌는 곳에는 비아가 생깁니다.</p>
+    </div>
+    <div class="demo-card reveal">
+      <div class="demo-bar">
+        <div class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="demo-title" data-brand>PCB AutoRouter</div>
+        <div class="demo-tools">
+          <button class="tool" id="layerTop" aria-pressed="true"><i class="sw" style="background:var(--top)"></i><span data-i18n="demo.top">Top</span></button>
+          <button class="tool" id="layerBot" aria-pressed="true"><i class="sw" style="background:var(--bot)"></i><span data-i18n="demo.bottom">Bottom</span></button>
+          <button class="tool" id="demoShuffle" data-i18n="demo.shuffle">새 배치</button>
+          <button class="tool run" id="demoRun" data-i18n="demo.run">▶ 자동 배선</button>
+        </div>
+      </div>
+      <div class="demo-canvas">
+        <canvas id="demoCanvas" aria-label="자동 배선 시연 캔버스" role="img"></canvas>
+        <div class="demo-hud">
+          <div class="hud"><span data-i18n="demo.nets">연결</span> <b id="hudNets">0/0</b></div>
+          <div class="hud"><span data-i18n="demo.vias">비아</span> <b id="hudVias">0</b></div>
+          <div class="hud"><span data-i18n="demo.len">길이</span> <b id="hudLen">0 mm</b></div>
+        </div>
+      </div>
+      <div class="demo-note" data-i18n="demo.note">소개용 간이 시연입니다. 실제 PCB AutoRouter 엔진(C++ 격자 A* + 협상 혼잡)이 아니라, 동작 개념을 보여 주기 위해 이 페이지 안에서 돌리는 단순 라우터입니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="section light" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal" data-i18n="feat.eyebrow">Features</span>
+      <h2 class="h2 reveal" style="--d:.06s" data-i18n="feat.title">배선부터 검증까지,<br>한 화면에서.</h2>
+      <p class="lead reveal" style="--d:.12s" data-i18n="feat.lead">엔진, 규칙, 검사, 내보내기. 보드를 여는 순간부터 결과 파일을 받는 순간까지 필요한 것만 담았습니다.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile photo dark s4 tall reveal">
+        <div class="bg"><img src="assets/board.jpg" alt="" loading="lazy"></div>
+        <div class="tag" data-i18n="f1.tag">Engine</div>
+        <h3 data-i18n="f1.h">빠른 C++ 엔진, 정돈된 결과.</h3>
+        <p data-i18n="f1.p">내장 C++ 엔진이 격자 A*와 협상 혼잡 방식으로 배선합니다. 45° 꺾임과 비아 줄이기로 사람이 그린 듯 깔끔한 선을 만듭니다.</p>
+      </article>
+
+      <article class="tile photo s2 tall reveal" style="--d:.08s">
+        <div class="bg"><img src="assets/vias.jpg" alt="" loading="lazy" style="object-position:35% 50%"></div>
+        <div class="tag" data-i18n="f2.tag">Multilayer</div>
+        <h3 data-i18n="f2.h">2~8층 다층 배선</h3>
+        <p data-i18n="f2.p">내층 신호 배선, 그리고 GND·전원 평면은 패드마다 짧은 선과 비아로 연결합니다.</p>
+      </article>
+
+      <article class="tile s2 reveal">
+        <svg class="click-vis" viewBox="0 0 300 150" fill="none" aria-hidden="true">
+          <path d="M20 110h70l30-50h80l40-30h40" stroke="#ff5a5f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+          <path d="M20 60h50l25 35h95" stroke="#4da3ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+          <circle cx="20" cy="110" r="7" fill="#ffd24a"/><circle cx="280" cy="30" r="7" fill="#ffd24a"/>
+          <path d="M150 62l0 26 7-7 6 14 5-2-6-14 10 0z" fill="#1d1d1f"/>
+        </svg>
+        <div class="tag" data-i18n="f3.tag">Net click</div>
+        <h3 data-i18n="f3.h">클릭 한 번으로 한 넷씩</h3>
+        <p data-i18n="f3.p">보드에서 패드나 선을 클릭하면 그 넷만 배선합니다. 앞서 놓은 배선은 그대로 두고 결과를 쌓아 갑니다.</p>
+      </article>
+
+      <article class="tile s2 reveal" style="--d:.08s">
+        <div class="tag" data-i18n="f4.tag">High-speed</div>
+        <div class="bignum">0.390<small>mm</small></div>
+        <h3 data-i18n="f4.h">임피던스 선폭, 3-W 간격</h3>
+        <p data-i18n="f4.p">유전체 두께·Dk·목표 임피던스로 선폭을 계산하고, 3-W 간격과 차동 쌍 길이 차를 점검합니다.</p>
+        <div class="eq" data-i18n="f4.eq">예: h 0.2 mm · Dk 4.3 · 50 Ω</div>
+      </article>
+
+      <article class="tile s2 reveal" style="--d:.16s">
+        <div class="tag" data-i18n="f5.tag">Verify</div>
+        <h3 data-i18n="f5.h">검사를 건너뛰지 않습니다</h3>
+        <p data-i18n="f5.p">배선이 끝나면 연결과 DRC를 확인합니다. PADS는 원본에 배선을 써 넣고 다시 읽어 5가지를 왕복 검증합니다.</p>
+        <ul class="checks">
+          <li data-i18n="f5.c1">연결 검사</li><li data-i18n="f5.c2">DRC</li><li data-i18n="f5.c3">설계·구리 보존 확인</li>
+        </ul>
+      </article>
+
+      <article class="tile s3 reveal">
+        <svg class="cmp-vis" viewBox="0 0 520 170" fill="none" aria-hidden="true">
+          <rect x="0" y="0" width="520" height="170" rx="18" fill="#f5f5f7"/>
+          <g stroke="#a1a1a6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 40h90l30 30h70"/><path d="M30 80h60l40 40h100"/><path d="M30 120h40l20 20h60"/>
+          </g>
+          <g stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M290 40h100l30 30h70" stroke="#ff5a5f"/><path d="M290 80h50l30 30h130" stroke="#4da3ff"/><path d="M290 120h60l20 20h60" stroke="#ff5a5f"/>
+          </g>
+          <line x1="260" y1="0" x2="260" y2="170" stroke="#1d1d1f" stroke-opacity=".25"/>
+          <circle cx="260" cy="85" r="13" fill="#1d1d1f"/><path d="M255 85l-4-4m4 4l-4 4m14-4l4-4m-4 4l4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <div class="tag" data-i18n="f6.tag">Compare</div>
+        <h3 data-i18n="f6.h">사람 배선과 나란히 비교</h3>
+        <p data-i18n="f6.p">배선이 들어 있는 PADS 파일을 열면 원본과 자동배선을 겹쳐 보거나 좌우로 비교합니다. 같은 자리 비율, 비아 수, 길이까지 숫자로 확인하세요.</p>
+      </article>
+
+      <article class="tile photo dark s3 reveal" style="--d:.08s">
+        <div class="bg"><img src="assets/components.jpg" alt="" loading="lazy" style="object-position:30% 40%"></div>
+        <div class="tag" data-i18n="f7.tag">Export</div>
+        <h3 data-i18n="f7.h">쓰던 도구로 그대로</h3>
+        <p data-i18n="f7.p">결과는 기존 워크플로에 바로 이어 쓸 수 있는 형식으로 내보냅니다.</p>
+        <div class="fmt"><span class="chip">.ses</span><span class="chip">.asc</span><span class="chip">.kicad_pcb</span><span class="chip">.json</span><span class="chip">.png</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="section steps" id="how">
+  <div class="steps-media"><video muted loop playsinline preload="metadata" data-lazyvideo><source src="assets/macro.mp4" type="video/mp4"></video></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal" data-i18n="how.eyebrow">How it works</span>
+      <h2 class="h2 reveal" style="--d:.06s" data-i18n="how.title">세 단계면 충분합니다.</h2>
+    </div>
+    <div class="step-list">
+      <div class="step reveal">
+        <span class="n">01</span>
+        <h3 data-i18n="s1.h">보드 열기</h3>
+        <p data-i18n="s1.p">배치가 끝난 PADS ASCII, KiCad 6~10, Specctra DSN 파일을 불러옵니다. 샘플 보드도 함께 들어 있어 바로 써 볼 수 있습니다.</p>
+        <span class="chip">.asc · .kicad_pcb · .dsn</span>
+      </div>
+      <div class="step reveal" style="--d:.1s">
+        <span class="n">02</span>
+        <h3 data-i18n="s2.h">자동 배선</h3>
+        <p data-i18n="s2.p">전원·GND 선폭, 공간 확보, 비아 줄이기, 내층 사용 방식을 정하고 실행합니다. 구역을 나눠 차례로 배선할 수도 있습니다.</p>
+        <span class="chip" data-i18n="s2.chip">구역별 · 넷별 배선</span>
+      </div>
+      <div class="step reveal" style="--d:.2s">
+        <span class="n">03</span>
+        <h3 data-i18n="s3.h">검사하고 내보내기</h3>
+        <p data-i18n="s3.p">연결과 DRC 결과를 확인하고, 필요한 형식으로 내려받습니다.</p>
+        <span class="chip">.ses · .asc · .kicad_pcb</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAIL IMAGE ===== -->
+<section class="section detail">
+  <div class="wrap">
+    <div class="detail-img reveal">
+      <img src="assets/vias.jpg" alt="비아와 구리 배선을 확대한 PCB 사진" loading="lazy" data-parallax="detail">
+      <div class="detail-cap">
+        <h2 class="h2" data-i18n="detail.title">작은 비아 하나까지.</h2>
+        <p data-i18n="detail.p">비아가 많을수록 제조는 어려워집니다. 비아 줄이기와 층 배정으로 불필요한 층 전환을 덜어냅니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOWNLOAD ===== -->
+<section class="section download" id="download">
+  <div class="download-bg"><video muted loop playsinline preload="metadata" data-lazyvideo><source src="assets/glow.mp4" type="video/mp4"></video></div>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow reveal" data-i18n="dl.eyebrow">Get started</span>
+      <h2 class="h2 reveal" style="--d:.06s" data-i18n="dl.title">지금 바로 배선해 보세요.</h2>
+      <p class="lead reveal" style="--d:.12s" data-i18n="dl.lead">다운로드해 실행하면 브라우저에서 바로 열립니다.</p>
+    </div>
+    <div class="dl-card reveal">
+      <div>
+        <h3><span data-brand>PCB AutoRouter</span> <span class="grad">v<span data-version>1.19</span></span></h3>
+        <p class="meta" data-i18n="dl.meta">Windows · Python 3.10 이상 · 약 3 MB</p>
+        <a class="btn btn-primary" data-download href="downloads/pcb_autorouter_v1.19.zip" download>
+          <span data-i18n="dl.btn">다운로드 (.zip)</span>
+        </a>
+        <p class="dl-sub" data-i18n="dl.sub">샘플 보드와 실행 스크립트가 함께 들어 있습니다.</p>
+      </div>
+      <ol class="run-steps">
+        <li><span data-i18n="dl.r1">압축을 풀고 Python 3.10 이상을 설치합니다.</span><small data-i18n="dl.r1s">설치할 때 "Add python.exe to PATH"를 체크하세요.</small></li>
+        <li><span><code>run_windows.bat</code> <span data-i18n="dl.r2">을 더블클릭합니다.</span></span></li>
+        <li><span data-i18n="dl.r3">브라우저에서 아래 주소가 열립니다.</span><small><code>http://localhost:8000</code></small></li>
+      </ol>
+      <div class="req">
+        <span><b data-i18n="dl.q1">설치 파일을 원하면</b> <code class="code">build_app.bat</code> → <code class="code">PCBAutoRouter_Setup_1.19.exe</code></span>
+        <span><b data-i18n="dl.q2">선택 사항</b> Freerouting (Java 21+)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a href="#top" class="brand"><span data-brand>PCB AutoRouter</span></a>
+    <nav>
+      <a href="#features" data-i18n="nav.features">기능</a>
+      <a href="#demo" data-i18n="nav.demo">데모</a>
+      <a href="#how" data-i18n="nav.how">사용 방법</a>
+      <a href="#download" data-i18n="nav.download">다운로드</a>
+    </nav>
+    <span>© 2026 <span data-brand>PCB AutoRouter</span> · v<span data-version>1.19</span></span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/router-demo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
